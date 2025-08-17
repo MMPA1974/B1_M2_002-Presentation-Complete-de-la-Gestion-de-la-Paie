@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1_M2_002 : Présentation de la Gestion de la Paie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #F3F4F6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            background-color: #1F2937;
+            border: 1px solid #4B5563;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            flex-grow: 1;
+            min-width: 180px;
+        }
+        .flowchart-arrow {
+            color: #F59E0B;
+            font-size: 2.5rem;
+            line-height: 1;
+            align-self: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-600 mb-4">La Gestion de la Paie Démystifiée</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">B1_M2_002 : Présentation Complète de la Gestion de la Paie</p>
+            <p class="text-md text-gray-400 mt-4">Conçu par <span class="font-bold text-fuchsia-400">Mathilde Martine PAISLEY</span></p>
+        </header>
+
+        <section class="my-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-fuchsia-400">Introduction à la Paie : Un Fondement Essentiel</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">La gestion de la paie est une discipline complexe, régie par le Code du Travail, les conventions collectives et les usages d'entreprise. Comprendre ses mécanismes est fondamental pour toute relation employeur-salarié et pour la conformité.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-gray-800 p-6 rounded-lg shadow-2xl border-t-4 border-blue-400">
+                    <div class="text-5xl mb-4">✍️</div>
+                    <h3 class="text-xl font-bold mb-2 text-blue-400">Travail Effectué</h3>
+                    <p class="text-gray-400">Une prestation de travail réelle et mesurable.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg shadow-2xl border-t-4 border-green-400">
+                    <div class="text-5xl mb-4">💰</div>
+                    <h3 class="text-xl font-bold mb-2 text-green-400">Rémunération</h3>
+                    <p class="text-gray-400">Un salaire en contrepartie du travail fourni.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg shadow-2xl border-t-4 border-amber-400">
+                    <div class="text-5xl mb-4">🔗</div>
+                    <h3 class="text-xl font-bold mb-2 text-amber-400">Lien de Subordination</h3>
+                    <p class="text-gray-400">Le salarié est sous l'autorité de l'employeur.</p>
+                </div>
+            </div>
+            <p class="text-center text-gray-400 mt-8 max-w-2xl mx-auto">Ces trois éléments cumulatifs sont essentiels pour qualifier une personne de salarié et nécessitent l'établissement d'un bulletin de salaire mensuel.</p>
+        </section>
+
+        <section class="my-20 bg-gray-800 p-8 rounded-lg shadow-2xl">
+            <h2 class="text-3xl font-bold text-center mb-8 text-fuchsia-400">Où se Gère la Paie ? Structures Internes & Externalisation</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-3xl mx-auto">La gestion de la paie peut être intégrée au sein de l'entreprise ou confiée à des experts externes. Chaque approche a ses spécificités et son organisation.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-blue-400">En Entreprise : Services Dédiés</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gray-700 p-6 rounded-lg shadow-lg">
+                    <h4 class="text-xl font-bold mb-2 text-blue-300">Service Paie</h4>
+                    <p class="text-gray-300 text-sm">Axé sur la **production des bulletins** et les déclarations sociales obligatoires. Tâches quantifiables et régulières, souvent intégré à la direction comptable. Limité en relationnel.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-lg shadow-lg">
+                    <h4 class="text-xl font-bold mb-2 text-green-300">Service du Personnel</h4>
+                    <p class="text-gray-300 text-sm">Champ d'action plus large, incluant la gestion des **relations humaines** et les obligations de paie. Objectif double : obligations sociales et gestion des relations inter-personnel.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-lg shadow-lg">
+                    <h4 class="text-xl font-bold mb-2 text-amber-300">Direction des Ressources Humaines (DRH)</h4>
+                    <p class="text-gray-300 text-sm">Champ d'action étendu, incluant la **gestion prospective** (formation, hygiène/sécurité). Souvent autonome, en relation directe avec la direction générale. Le service paie peut y être intégré ou dissocié.</p>
+            </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-fuchsia-400">Externalisation : Le Pôle Social en Cabinet d'Expertise Comptable</h3>
+            <p class="text-gray-400 mb-6">Face à la complexité et l'évolution constante des règles de paie, de nombreuses entreprises choisissent d'externaliser cette fonction, souvent auprès de cabinets d'expertise comptable.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-gray-300 mb-4">Ces pôles sociaux spécialisés traitent un volume considérable de paies et offrent une expertise pointue. Cela libère les entreprises des contraintes de veille réglementaire.</p>
+                    <div class="bg-gray-700 p-6 rounded-lg shadow-lg text-center">
+                        <div class="text-5xl font-bold text-fuchsia-300 mb-2">200 à 7500</div>
+                        <p class="text-gray-400">Paies traitées par mois par un cabinet.</p>
+                    </div>
+                    <div class="bg-gray-700 p-6 rounded-lg shadow-lg text-center mt-4">
+                        <div class="text-5xl font-bold text-fuchsia-300 mb-2">~275</div>
+                        <p class="text-gray-400">Paies gérées par mois par gestionnaire.</p>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <span class="font-bold">Exemple : Les Mini Vénère</span><br>
+                        Mathilde Martine Paisley, propriétaire de "Les Mini Vénère", a choisi d'externaliser la gestion de sa paie à un cabinet d'expertise comptable pour s'assurer une conformité maximale et bénéficier de l'expertise de spécialistes, évitant ainsi à son équipe interne (comme Cédric, son responsable RH) la charge de la veille réglementaire constante.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <div class="flowchart-step bg-purple-700 text-white shadow-xl">
+                        <h4 class="font-bold">Entreprise Client</h4>
+                        <p class="text-sm">Envoie les variables de paie</p>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step bg-purple-700 text-white shadow-xl">
+                        <h4 class="font-bold">Gestionnaire de Paie (Cabinet)</h4>
+                        <p class="text-sm">Établit bulletins sur logiciel</p>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step bg-purple-700 text-white shadow-xl">
+                        <h4 class="font-bold">Envoi Bulletins</h4>
+                        <p class="text-sm">Transmission à l'entreprise</p>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step bg-purple-700 text-white shadow-xl">
+                        <h4 class="font-bold">Déclarations Sociales</h4>
+                        <p class="text-sm">Réalisation des DSN</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-20">
+            <h2 class="text-3xl font-bold text-center mb-8 text-fuchsia-400">Anatomie du Bulletin de Paie</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Le bulletin de paie se compose de plusieurs éléments clés qui transforment le salaire de base en salaire net à payer, en passant par le salaire brut et les cotisations sociales.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-blue-400">Du Salaire de Base au Salaire Brut</h3>
+            <div class="flex flex-col items-center justify-center space-y-4 mb-12">
+                <div class="flowchart-step bg-gray-700 text-cream w-full max-w-xl shadow-lg">
+                    <h4 class="font-bold text-lg">SALAIRE DE BASE</h4>
+                    <p class="text-sm text-gray-400">Montant fixe du contrat de travail.</p>
+                </div>
+                <div class="flowchart-arrow text-green-400">⬇️</div>
+                <div class="flowchart-step bg-gray-700 text-cream w-full max-w-xl shadow-lg">
+                    <h4 class="font-bold text-lg">- PERTES DE RÉMUNÉRATION</h4>
+                    <p class="text-sm text-gray-400">Absences (congés, arrêts), déductions diverses.</p>
+                </div>
+                <div class="flowchart-arrow text-green-400">⬇️</div>
+                <div class="flowchart-step bg-gray-700 text-cream w-full max-w-xl shadow-lg">
+                    <h4 class="font-bold text-lg">+ GAINS DE RÉMUNÉRATION</h4>
+                    <p class="text-sm text-gray-400">Heures sup., primes, avantages en nature.</p>
+                </div>
+                <div class="flowchart-arrow text-green-400">⬇️</div>
+                <div class="flowchart-step bg-purple-700 text-white w-full max-w-xl shadow-xl">
+                    <h4 class="font-bold text-2xl">= SALAIRE BRUT</h4>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-fuchsia-400">Les Cotisations Sociales : Salariales & Patronales</h3>
+            <p class="text-gray-400 mb-4">Les cotisations sociales financent notre protection sociale. Elles sont réparties entre l'employeur et le salarié, calculées sur le salaire brut.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12">
+                <div class="chart-container">
+                    <canvas id="cotisationsSalarialesChart"></canvas>
+                    <p class="text-center text-gray-400 text-sm mt-2">Part salariale du salaire brut</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cotisationsPatronalesChart"></canvas>
+                    <p class="text-center text-gray-400 text-sm mt-2">Part patronale du salaire brut</p>
+                </div>
+            </div>
+            <div class="text-center bg-gray-700 p-6 rounded-lg shadow-lg max-w-md mx-auto mb-12">
+                <p class="text-xl font-bold text-cream mb-2">Coût Total des Cotisations Sociales :</p>
+                <div class="text-5xl font-black text-amber-400 mb-2">66%</div>
+                <p class="text-gray-400">du salaire brut (moyenne)</p>
+                <p class="text-sm text-gray-500 mt-4">
+                    Pour un salaire brut de 2000 €, les cotisations sociales totales s'élèvent à 1320 €.
+                </p>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-blue-400">Les Différents "Salaire Net"</h3>
+            <div class="bg-gray-700 p-6 rounded-lg shadow-lg">
+                <ul class="list-disc list-inside text-gray-300 space-y-2">
+                    <li>**Salaire Net :** Salaire Brut - Cotisations Sociales Salariales.</li>
+                    <li>**Salaire Net Avant Impôt sur le Revenu :** Salaire Net ajusté (titres-restaurant, avantages en nature, acomptes, etc.).</li>
+                    <li>**Salaire Net à Payer :** Salaire Net Avant Impôt - Prélèvement à la source (PAS). C'est le montant final perçu par le salarié.</li>
+                    <li>**Salaire Net Imposable :** Salaire Net Avant Impôt + CSG/CRDS imposable + participation patronale mutuelle. C'est la base de calcul de l'impôt sur le revenu.</li>
+                </ul>
+                <p class="text-sm text-gray-500 mt-4">
+                    <span class="font-bold">Exemple :</span> Louise, développeuse web chez "Les Mini Vénère", perçoit son salaire net à payer, sur lequel l'impôt à la source a déjà été déduit, lui garantissant le montant exact qui sera crédité sur son compte.
+                </p>
+            </div>
+        </section>
+
+        <section class="my-20 bg-gray-800 p-8 rounded-lg shadow-2xl">
+            <h2 class="text-3xl font-bold text-center mb-8 text-fuchsia-400">La Digitalisation de la Paie : Le Coffre-Fort Numérique</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">La digitalisation a transformé la gestion des documents sensibles. Le coffre-fort numérique offre sécurité et accessibilité, mais nécessite une vigilance accrue.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-green-400">Avantages Clés</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">🔒</span>
+                    <div>
+                        <h4 class="font-bold text-blue-300">Sécurité & Confidentialité</h4>
+                        <p class="text-gray-300 text-sm">Protection des documents sensibles (chiffrement, authentification).</p>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">🌐</span>
+                    <div>
+                        <h4 class="font-bold text-blue-300">Accessibilité 24/7</h4>
+                        <p class="text-gray-300 text-sm">Consultation et téléchargement des documents à tout moment, de partout.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">⚖️</span>
+                    <div>
+                        <h4 class="font-bold text-blue-300">Conformité Légale</h4>
+                        <p class="text-gray-300 text-sm">Respect des obligations de conservation des documents.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">⏱️</span>
+                    <div>
+                        <h4 class="font-bold text-blue-300">Gain de Temps & Coûts</h4>
+                        <p class="text-gray-300 text-sm">Réduction des impressions, stockage et envois.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-red-400">Risques & Obligations</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">⚠️</span>
+                    <div>
+                        <h4 class="font-bold text-red-300">Cyberattaques</h4>
+                        <p class="text-gray-300 text-sm">Risque de confiscation ou perte de données (nécessite sauvegardes).</p>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">📜</span>
+                    <div>
+                        <h4 class="font-bold text-red-300">Conformité RGPD</h4>
+                        <p class="text-gray-300 text-sm">Respect du droit d'accès, rectification, suppression des données des salariés.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">✋</span>
+                    <div>
+                        <h4 class="font-bold text-red-300">Consentement Salarié</h4>
+                        <p class="text-gray-300 text-sm">Les salariés doivent pouvoir refuser l'usage du coffre-fort numérique.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-5 rounded-lg flex items-center shadow-md">
+                    <span class="text-4xl mr-4">🔐</span>
+                    <div>
+                        <h4 class="font-bold text-red-300">Accès Sécurisés</h4>
+                        <p class="text-gray-300 text-sm">Mots de passe forts, double authentification pour prévenir les accès non autorisés.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-sm text-gray-500 mt-6 text-center">
+                <span class="font-bold">Exemple :</span> Pour la société "Les Mini Vénère", la mise en place d'un coffre-fort numérique a permis de centraliser les contrats de Thierry, Louise et Leny-Jad, mais Mathilde Martine Paisley s'assure que tous les salariés ont donné leur consentement explicite et que les mesures de sécurité (comme la double authentification) sont constamment à jour pour protéger leurs données.
+            </p>
+        </section>
+
+
+        <footer class="text-center mt-16 py-8 border-t border-gray-700">
+            <p class="text-gray-500">Infographie réalisée par Mathilde Martine PAISLEY. Données de visualisation à titre illustratif.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const FONT_COLOR = '#F3F4F6';
+            const GRID_COLOR = '#4B5563';
+
+            const wrapLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const defaultPlugins = {
+                legend: {
+                    labels: {
+                        color: FONT_COLOR,
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            };
+
+            const salarialesCtx = document.getElementById('cotisationsSalarialesChart').getContext('2d');
+            new Chart(salarialesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cotisations Salariales', 'Autres'],
+                    datasets: [{
+                        data: [21, 79],
+                        backgroundColor: [
+                            'rgba(217, 70, 239, 0.8)',
+                            'rgba(75, 85, 99, 0.6)'
+                        ],
+                        borderColor: [
+                            '#d946ef',
+                            '#4B5563'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...defaultPlugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            const patronalesCtx = document.getElementById('cotisationsPatronalesChart').getContext('2d');
+            new Chart(patronalesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cotisations Patronales', 'Autres'],
+                    datasets: [{
+                        data: [45, 55],
+                        backgroundColor: [
+                            'rgba(96, 165, 250, 0.8)',
+                            'rgba(75, 85, 99, 0.6)'
+                        ],
+                        borderColor: [
+                            '#60a5fa',
+                            '#4B5563'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...defaultPlugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
